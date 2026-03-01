@@ -42,7 +42,7 @@ export const WorktrunkPlugin: Plugin = async ({ worktree }) => {
           branch: tool.schema.string(),
         },
         async execute(args, ctx) {
-          return wt(ctx.worktree || worktree, ["switch", "--create", args.branch])
+          return wt(ctx.worktree || worktree, ["switch", "--create", args.branch, "--yes"])
         },
       }),
       wt_merge: tool({
@@ -52,7 +52,7 @@ export const WorktrunkPlugin: Plugin = async ({ worktree }) => {
           keep: tool.schema.boolean().optional(),
         },
         async execute(args, ctx) {
-          const cmd = ["merge"]
+          const cmd = ["merge", "--yes"]
           if (args.target) cmd.push(args.target)
           if (args.keep) cmd.push("--no-remove")
           return wt(ctx.worktree || worktree, cmd)
@@ -64,7 +64,7 @@ export const WorktrunkPlugin: Plugin = async ({ worktree }) => {
           branch: tool.schema.string().optional(),
         },
         async execute(args, ctx) {
-          const cmd = ["remove"]
+          const cmd = ["remove", "--yes"]
           if (args.branch) cmd.push(args.branch)
           return wt(ctx.worktree || worktree, cmd)
         },
@@ -73,7 +73,7 @@ export const WorktrunkPlugin: Plugin = async ({ worktree }) => {
         description: "Commit staged changes with worktrunk",
         args: {},
         async execute(_, ctx) {
-          return wt(ctx.worktree || worktree, ["step", "commit"])
+          return wt(ctx.worktree || worktree, ["step", "commit", "--yes"])
         },
       }),
     }
