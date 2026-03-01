@@ -1,0 +1,14 @@
+{
+  "name": "opencode-worktrunk-plugin",
+  "module": "index.ts",
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.2.15"
+  }
+}
